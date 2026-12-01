@@ -9,6 +9,12 @@ import {
 } from "./defaultSnip";
 import { getHost } from "./globals";
 import { enableHostSpecificNewSnip } from "./settings/enableHostSpecificNewSnip";
+import { enableDefaultSnipBuildLibrary } from "./settings/enableDefaultSnipBuildLibrary";
+
+const buildLibraryUrls = `
+https://wandyezj.github.io/build-add-in/library/build.js
+https://wandyezj.github.io/build-add-in/library/build.d.ts
+`;
 
 export function newDefaultSnip(): Snip {
     let snip = defaultSnip;
@@ -21,7 +27,14 @@ export function newDefaultSnip(): Snip {
             // If host hasn't been declared yet
         }
     }
-    return completeSnip(objectClone(snip));
+
+    const clonedSnip = completeSnip(objectClone(snip));
+
+    if (enableDefaultSnipBuildLibrary()) {
+        clonedSnip.files.libraries.content += `${buildLibraryUrls}`;
+    }
+
+    return clonedSnip;
 }
 
 function getHostSpecificSnip(host: Office.HostType): ExportSnip {

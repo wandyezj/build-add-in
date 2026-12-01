@@ -39,6 +39,25 @@ test("edit page basic", async ({ browser }) => {
     });
     const clipboardSnip = JSON.parse(clipboardText) as Snip;
     expect(clipboardSnip.name).toBe(currentSnip.name);
+    expect(currentSnip.files.libraries.content).not.toContain("build.js");
+});
+
+test("edit page default snip includes build library when enabled", async ({ browser }) => {
+    const page = await navigateToPage(browser, editPageUrl, editPageTitle, {
+        settings: JSON.stringify({
+            enableDefaultSnipBuildLibrary: true,
+        }),
+    });
+    await expect(page).toHaveTitle(editPageTitle);
+
+    await page.getByTestId(getId(idEditButtonOpen)).click();
+    await page.getByTestId(getId(idEditButtonOpenSnip)).click();
+    await page.getByTestId(getId(idEditOpenSnipButtonNewSnip)).click();
+
+    await page.getByText("New Snip").first().click();
+    const currentSnip = await getCurrentSnipToRun(page);
+    expect(currentSnip.files.libraries.content).toContain("https://wandyezj.github.io/build-add-in/library/build.js");
+    expect(currentSnip.files.libraries.content).toContain("https://wandyezj.github.io/build-add-in/library/build.d.ts");
 });
 
 async function getCurrentSnipToRun(page: Page) {
