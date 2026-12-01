@@ -86,7 +86,7 @@
     "devDependencies": {
         "@microsoft/api-documenter": "^7.30.15",
         "@microsoft/api-extractor": "^7.59.1",
-        "@playwright/test": "^1.58.2",
+        "@playwright/test": "^1.63.0",
         "@types/node": "^24.0.0",
         "@types/office-js": "^1.0.608",
         "@types/react": "^18.3.23",
