@@ -95,6 +95,14 @@ export const settingsMetadata = {
         visible: false,
     } as SettingBoolean,
 
+    enableDefaultSnipBuildLibrary: {
+        name: "Include Build Library in Default Snip",
+        type: "boolean",
+        tooltip: "Include the build-add-in library in the libraries of new default snips.",
+        defaultValue: false,
+        visible: false,
+    } as SettingBoolean,
+
     /**
      * Show the samples in the open menu.
      */

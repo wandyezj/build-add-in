@@ -18,6 +18,14 @@ https://localhost:3000/library/build.js
 https://localhost:3000/library/build.d.ts
 ```
 
+## pause
+
+```typescript
+await build.pause(1000);
+```
+
+Resolves after the specified number of milliseconds without blocking execution.
+
 ## getGitHubPersonalAccessToken
 
 ```typescript
