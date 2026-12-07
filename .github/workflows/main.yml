@@ -25,3 +25,24 @@ jobs:
     uses: ./.github/workflows/build.yml
     with:
       test: true
+
+  build-envelope:
+    name: Build envelope on mac
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode version
+        run: xcodebuild -version
+
+      - name: Build mac
+        run: bash envelope/mac/build.sh
+
+      - name: Upload mac
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-add-in-mac
+          path: ${{ runner.temp }}/envelope-build/Build Add-In.dmg
+          if-no-files-found: error
+          retention-days: ${{ github.event_name == 'push' && github.ref_name == 'main' && 10 || 1 }}
