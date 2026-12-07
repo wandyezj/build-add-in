@@ -31,7 +31,7 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Xcode version
         run: xcodebuild -version
@@ -40,7 +40,7 @@ jobs:
         run: bash envelope/mac/build.sh
 
       - name: Upload mac
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: build-add-in-mac
           path: ${{ runner.temp }}/envelope-build/Build Add-In.dmg
