@@ -55,7 +55,7 @@ function makeIconFromFluentSvg(svgName, pngName, pngSize) {
 const svgName = "hexagon";
 const pngName = "icon";
 
-[16, 32, 64, 80, 128, 192, 300].forEach((size) => {
+[16, 32, 64, 80, 128, 192, 256, 300, 512, 1024].forEach((size) => {
     makeIconFromFluentSvg(svgName, pngName, size);
 });
 
