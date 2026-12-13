@@ -9,3 +9,4 @@ appPackage*.zip
 NUL
 .DS_Store
 tmp*
+.vs/

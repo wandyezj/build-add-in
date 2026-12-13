@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Build Add-In (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Build Add-In (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
