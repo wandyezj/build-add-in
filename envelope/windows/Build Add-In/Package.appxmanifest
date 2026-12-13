@@ -11,14 +11,14 @@
 
   <Identity
     Name="7d114820-9e71-46bd-b281-df1e13fc0e0c"
-    Publisher="CN=wandy"
+    Publisher="CN=wandyezj"
     Version="1.0.0.0" />
 
   <mp:PhoneIdentity PhoneProductId="7d114820-9e71-46bd-b281-df1e13fc0e0c" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
   <Properties>
     <DisplayName>Build Add-In</DisplayName>
-    <PublisherDisplayName>wandy</PublisherDisplayName>
+    <PublisherDisplayName>wandyezj</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
     <uap10:PackageIntegrity>
       <uap10:Content Enforcement="on"/>
